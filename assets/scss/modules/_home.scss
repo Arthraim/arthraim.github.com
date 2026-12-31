@@ -23,6 +23,7 @@
     color: $primary-color;
     font-weight: 700;
     font-size: 1.15em;
+    white-space: nowrap;
     text-decoration: none;
 
     &:hover {
@@ -49,52 +50,100 @@
   }
 
   .works-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    list-style: none;
     margin: 0;
-    padding-left: 1.2em;
+    padding: 0;
+  }
 
-    li {
-      margin: 0 0 0.9rem;
-      color: lighten($black, 33%);
-    }
-
-    p {
-      margin: 0.15rem 0 0;
-    }
-
-    .work-source {
-      margin-top: 0.1rem;
-      font-size: 0.84em;
-      line-height: 1.45;
-
-      a {
-        color: $primary-color;
-        text-decoration: none;
-        word-break: break-all;
-
-        &:hover {
-          color: darken($primary-color, 10%);
-          text-decoration: underline;
-        }
-      }
+  @media (max-width: 699px) {
+    .works-list {
+      grid-template-columns: 1fr;
     }
   }
 
   .work-link {
-    color: $black;
-    font-weight: 700;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    height: 100%;
+    padding: 16px;
+    border: 1px solid #d0d7de;
+    border-radius: 6px;
+    color: #57606a;
+    font-size: 14px;
+    line-height: 1.6;
     text-decoration: none;
+  }
 
-    &:hover {
-      color: $black;
-      text-decoration: underline;
-    }
+  .work-art:not([hidden]) {
+    display: block;
+    flex: none;
+    width: calc(100% + 32px);
+    height: auto;
+    aspect-ratio: 18 / 7;
+    margin: -16px -16px 0;
+    border-radius: 6px 6px 0 0;
+    pointer-events: none;
+  }
+
+  .work-heading,
+  .work-meta,
+  .work-category {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .work-heading {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .work-name {
+    color: #24784b;
+    font-size: 16px;
+    font-weight: 700;
+  }
+
+  .work-link:hover .work-name,
+  .work-link:focus-visible .work-name {
+    text-decoration: underline;
   }
 
   .work-year {
-    margin-left: 0.4rem;
-    color: lighten($black, 47%);
-    font-size: 0.9em;
+    padding: 0 7px;
+    border: 1px solid #d0d7de;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 18px;
   }
+
+  .work-meta {
+    margin-top: auto;
+    font-size: 13px;
+  }
+
+  .work-category {
+    margin-right: 10px;
+  }
+
+  .work-category::before {
+    content: "";
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: #369764;
+  }
+
+  .work-category[data-category="音乐"]::before { background: #9866cc; }
+  .work-category[data-category="游戏"]::before { background: #ee7145; }
+  .work-category[data-category="摄影"]::before { background: #3887d6; }
+  .work-category[data-category="硬件"]::before { background: #e3ae2e; }
+
 }
 
 .header h1,

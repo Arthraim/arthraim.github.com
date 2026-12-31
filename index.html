@@ -24,54 +24,30 @@ title: Arthur Wang
       <p class="home-summary">下面列了几个我自己觉得还拿得出手的 side projects，不妨玩玩看。</p>
     </div>
     <ul class="works-list">
+      {% for project in site.data.projects %}
       <li>
-        <a class="work-link" href="https://fourier.yangapp.com/" target="_blank" rel="noopener">Fourier Timbre Lab</a>
-        <span class="work-year">2026</span>
-        <p>录一个，或者上传一个音色，用傅立叶变换把它分解成所有的正弦波。然后关掉其中几条，看看音色有啥变化。</p>
-        <p class="work-source"><a href="https://fourier.yangapp.com/" target="_blank" rel="noopener">https://fourier.yangapp.com/</a></p>
+        <a class="work-link" href="{{ project.url }}" target="_blank" rel="noopener">
+          <canvas class="work-art" data-art="{{ project.art }}" width="720" height="280" aria-hidden="true" hidden></canvas>
+          <span class="work-heading">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" aria-hidden="true">
+              <path d="M2.5 12V3a2 2 0 0 1 2-2h9v12.5h-3M13.5 10h-9a1.8 1.8 0 0 0-1.1 3.2"/>
+              <path d="M5 11.5h4V16l-2-1.4L5 16z" stroke="none" fill="currentColor"/>
+            </svg>
+            <span class="work-name">{{ project.name }}</span>
+            <time class="work-year">{{ project.year }}</time>
+          </span>
+          <span class="work-description">{{ project.description }}</span>
+          <span class="work-meta">
+            <span class="work-category" data-category="{{ project.category }}">{{ project.category }}</span>
+            <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+              <path d="M7 5 9.5 2.5a3 3 0 0 1 4.2 4.2L11 9.4M9 11l-2.5 2.5a3 3 0 0 1-4.2-4.2L5 6.6M6 10l4-4"/>
+            </svg>
+            {{ project.url | split: '/' | slice: 2 | first }}
+          </span>
+        </a>
       </li>
-      <li>
-        <a class="work-link" href="https://architect.yangapp.com/" target="_blank" rel="noopener">AArchitect</a>
-        <span class="work-year">2026</span>
-        <p>可以看到附近的大师建筑作品。</p>
-        <p class="work-source"><a href="https://architect.yangapp.com/" target="_blank" rel="noopener">https://architect.yangapp.com/</a></p>
-      </li>
-      <li>
-        <a class="work-link" href="https://pianist.yangapp.com/" target="_blank" rel="noopener">APianist</a>
-        <span class="work-year">2026</span>
-        <p>学习和展示钢琴和弦在不同的 key 和不同的调式中，以及常用的和弦进行。</p>
-        <p class="work-source"><a href="https://pianist.yangapp.com/" target="_blank" rel="noopener">https://pianist.yangapp.com/</a></p>
-      </li>
-      <li>
-        <a class="work-link" href="https://philosopher.yangapp.com/" target="_blank" rel="noopener">APhilosopher</a>
-        <span class="work-year">2026</span>
-        <p>标记认识的哲学家到时间轴中查看。</p>
-        <p class="work-source"><a href="https://philosopher.yangapp.com/" target="_blank" rel="noopener">https://philosopher.yangapp.com/</a></p>
-      </li>
-      <li>
-        <a class="work-link" href="https://wc.yangapp.com/" target="_blank" rel="noopener">TBWC</a>
-        <span class="work-year">2022</span>
-        <p>The Boring Worldcup 是为 22 年世界杯做的一个类 fantasy 游戏。</p>
-        <p class="work-source"><a href="https://wc.yangapp.com/" target="_blank" rel="noopener">https://wc.yangapp.com/</a></p>
-      </li>
-      <li>
-        <a class="work-link" href="https://apps.apple.com/app/id1522046585" target="_blank" rel="noopener">LightMeter35</a>
-        <span class="work-year">2020</span>
-        <p>开始胶片摄影后，写给自己的测光 app，纯代码写的拟物风格 UI，不是为了迎合谁。</p>
-        <p class="work-source"><a href="https://apps.apple.com/app/id1522046585" target="_blank" rel="noopener">https://apps.apple.com/app/id1522046585</a></p>
-      </li>
-      <li>
-        <a class="work-link" href="https://github.com/Arthraim/StickGyroCube" target="_blank" rel="noopener">StickGyroCube</a>
-        <span class="work-year">2019</span>
-        <p>是个小玩具，但能在一个 esp32 的单片机上画 3D 图形，用重力感应控制，让我觉得很新奇。</p>
-        <p class="work-source"><a href="https://github.com/Arthraim/StickGyroCube" target="_blank" rel="noopener">https://github.com/Arthraim/StickGyroCube</a></p>
-      </li>
-      <li>
-        <a class="work-link" href="http://wd.yangapp.com/" target="_blank" rel="noopener">WHO IS THE MOLE</a>
-        <span class="work-year">2013</span>
-        <p>这是合租时代，和室友们玩「谁是卧底」，找不到好软件的时候，自己做的。</p>
-        <p class="work-source"><a href="http://wd.yangapp.com/" target="_blank" rel="noopener">http://wd.yangapp.com/</a></p>
-      </li>
+      {% endfor %}
     </ul>
   </section>
 </div>
+<script src="{{ '/assets/js/project-art.js' | prepend: site.baseurl }}"></script>

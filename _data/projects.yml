@@ -1,0 +1,62 @@
+- name: Fourier Timbre Lab
+  art: fourier
+  year: 2026
+  category: 音乐
+  url: https://fourier.yangapp.com/
+  description: 录一个，或者上传一个音色，用傅立叶变换把它分解成所有的正弦波。然后关掉其中几条，看看音色有啥变化。
+
+- name: 硅谷自走棋
+  art: chess
+  year: 2026
+  category: 游戏
+  url: https://artori.us/AAutoChess/
+  description: 把乔布斯和比尔·盖茨招到同一家公司，看看能撑几轮。可以单机玩，也可以和朋友联机。
+
+- name: AArchitect
+  art: architect
+  year: 2026
+  category: 工具
+  url: https://architect.yangapp.com/
+  description: 可以看到附近的大师建筑作品。
+
+- name: APianist
+  art: piano
+  year: 2026
+  category: 音乐
+  url: https://pianist.yangapp.com/
+  description: 学习和展示钢琴和弦在不同的 key 和不同的调式中，以及常用的和弦进行。
+
+- name: APhilosopher
+  art: philosophy
+  year: 2026
+  category: 工具
+  url: https://philosopher.yangapp.com/
+  description: 标记认识的哲学家到时间轴中查看。
+
+- name: TBWC
+  art: football
+  year: 2022
+  category: 游戏
+  url: https://wc.yangapp.com/
+  description: The Boring Worldcup 是为 22 年世界杯做的一个类 fantasy 游戏。
+
+- name: LightMeter35
+  art: meter
+  year: 2020
+  category: 摄影
+  url: https://apps.apple.com/app/id1522046585
+  description: 开始胶片摄影后，写给自己的测光 app，纯代码写的拟物风格 UI，不是为了迎合谁。
+
+- name: StickGyroCube
+  art: cube
+  year: 2019
+  category: 硬件
+  url: https://github.com/Arthraim/StickGyroCube
+  description: 是个小玩具，但能在一个 esp32 的单片机上画 3D 图形，用重力感应控制，让我觉得很新奇。
+
+- name: WHO IS THE MOLE
+  art: mole
+  year: 2013
+  category: 游戏
+  url: http://wd.yangapp.com/
+  description: 这是合租时代，和室友们玩「谁是卧底」，找不到好软件的时候，自己做的。

@@ -24,6 +24,7 @@
   color: #2e8b57;
   font-weight: 700;
   font-size: 1.15em;
+  white-space: nowrap;
   text-decoration: none;
 }
 
@@ -65,52 +66,99 @@
 }
 
 #home.home-homepage .works-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  list-style: none;
   margin: 0;
-  padding-left: 1.2em;
+  padding: 0;
 }
 
-#home.home-homepage .works-list li {
-  margin: 0 0 0.9rem;
-  color: #666;
-}
-
-#home.home-homepage .works-list p {
-  margin: 0.15rem 0 0;
-}
-
-#home.home-homepage .works-list .work-source {
-  margin-top: 0.1rem;
-  font-size: 0.84em;
-  line-height: 1.45;
-}
-
-#home.home-homepage .works-list .work-source a {
-  color: #2e8b57;
-  text-decoration: none;
-  word-break: break-all;
-}
-
-#home.home-homepage .works-list .work-source a:hover {
-  color: #21653f;
-  text-decoration: underline;
+@media (max-width: 699px) {
+  #home.home-homepage .works-list {
+    grid-template-columns: 1fr;
+  }
 }
 
 #home.home-homepage .work-link {
-  color: #111;
-  font-weight: 700;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  height: 100%;
+  padding: 16px;
+  border: 1px solid #d0d7de;
+  border-radius: 6px;
+  color: #57606a;
+  font-size: 14px;
+  line-height: 1.6;
   text-decoration: none;
 }
 
-#home.home-homepage .work-link:hover {
-  color: #111;
+#home.home-homepage .work-art:not([hidden]) {
+  display: block;
+  flex: none;
+  width: calc(100% + 32px);
+  height: auto;
+  aspect-ratio: 18 / 7;
+  margin: -16px -16px 0;
+  border-radius: 6px 6px 0 0;
+  pointer-events: none;
+}
+
+#home.home-homepage .work-heading,
+#home.home-homepage .work-meta,
+#home.home-homepage .work-category {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+#home.home-homepage .work-heading {
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+#home.home-homepage .work-name {
+  color: #24784b;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+#home.home-homepage .work-link:hover .work-name,
+#home.home-homepage .work-link:focus-visible .work-name {
   text-decoration: underline;
 }
 
 #home.home-homepage .work-year {
-  margin-left: 0.4rem;
-  color: #888;
-  font-size: 0.9em;
+  padding: 0 7px;
+  border: 1px solid #d0d7de;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 18px;
 }
+
+#home.home-homepage .work-meta {
+  margin-top: auto;
+  font-size: 13px;
+}
+
+#home.home-homepage .work-category {
+  margin-right: 10px;
+}
+
+#home.home-homepage .work-category::before {
+  content: "";
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #369764;
+}
+
+#home.home-homepage .work-category[data-category="音乐"]::before { background: #9866cc; }
+#home.home-homepage .work-category[data-category="游戏"]::before { background: #ee7145; }
+#home.home-homepage .work-category[data-category="摄影"]::before { background: #3887d6; }
+#home.home-homepage .work-category[data-category="硬件"]::before { background: #e3ae2e; }
 
 @media only screen and (min-width: 800px) {
   .header h1 {
